@@ -1,0 +1,507 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SocialCaption AI | Create Amazing Captions</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark main-navbar">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="/">
+            <span class="brand-icon">✦</span>
+            SocialCaption <span class="brand-ai">AI</span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" href="/">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#generator">Generate</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'history' %}">History</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#features">Features</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a>
+                </li>
+            </ul>
+
+            <div class="navbar-actions">
+
+                {% if user.is_authenticated %}
+
+                    <span class="welcome-user">
+                        Hi, {{ user.username }}
+                    </span>
+
+                    <form method="POST" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-logout">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}" class="nav-login">
+                        Login
+                    </a>
+
+                    <a href="{% url 'register' %}" class="nav-register">
+                        Register
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="robot-hero">
+
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- LEFT CONTENT -->
+            <div class="col-lg-6 hero-content">
+
+                <div class="hero-badge">
+                    <i class="fas fa-bolt"></i>
+                    AI POWERED • FREE • FAST
+                </div>
+
+                <h1>
+                    Turn Your Photos Into
+                    <span>Amazing Captions!</span>
+                </h1>
+
+                <p class="hero-description">
+                    Let our AI robot create creative, catchy and trending
+captions for your social media.
+                </p>
+
+                <div class="hero-buttons">
+                    
+                    <a href="{% url 'history' %}" class="hero-secondary-btn">
+                        <i class="fas fa-history"></i>
+                        View History
+                    </a>
+
+                </div>
+
+                <div class="hero-benefits">
+
+                    <div>
+                        <i class="fas fa-bolt"></i>
+                        <span>Instant Results</span>
+                    </div>
+
+                    <div>
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Creative Ideas</span>
+                    </div>
+
+                    <div>
+                        <i class="fas fa-chart-line"></i>
+                        <span>Boost Engagement</span>
+                    </div>
+
+                    <div>
+                        <i class="fas fa-heart"></i>
+                        <span>Free to Use</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT ROBOT SECTION -->
+            <div class="col-lg-6 robot-area">
+
+                <div class="robot-glow"></div>
+
+                <div class="robot-card">
+
+                    <div class="robot-top-label">
+                        <span class="online-dot"></span>
+                        YOUR AI CAPTION ASSISTANT
+                    </div>
+
+                    <!-- Robot illustration -->
+                    <div class="robot-illustration">
+
+                        <svg viewBox="0 0 400 420"
+                             xmlns="http://www.w3.org/2000/svg"
+                             role="img"
+                             aria-label="Friendly futuristic AI robot">
+
+                            <defs>
+                                <linearGradient id="robotBody" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="55%" stop-color="#b9d9ff"/>
+                                    <stop offset="100%" stop-color="#527fc5"/>
+                                </linearGradient>
+
+                                <linearGradient id="robotFace" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#172d65"/>
+                                    <stop offset="100%" stop-color="#050b22"/>
+                                </linearGradient>
+
+                                <filter id="robotGlow">
+                                    <feGaussianBlur stdDeviation="5" result="blur"/>
+                                    <feMerge>
+                                        <feMergeNode in="blur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+
+                            <!-- Antenna -->
+                            <path d="M200 65 V35" stroke="#38dfff" stroke-width="7"
+                                  stroke-linecap="round"/>
+                            <circle cx="200" cy="25" r="13"
+                                    fill="#d9f7ff" stroke="#16cfff"
+                                    stroke-width="5" filter="url(#robotGlow)"/>
+
+                            <!-- Head -->
+                            <rect x="95" y="65" width="210" height="165"
+                                  rx="65" fill="url(#robotBody)"
+                                  stroke="#50cfff" stroke-width="5"/>
+
+                            <!-- Face -->
+                            <rect x="113" y="88" width="174" height="112"
+                                  rx="45" fill="url(#robotFace)"
+                                  stroke="#3eafff" stroke-width="4"/>
+
+                            <!-- Eyes -->
+                            <path d="M150 143 Q163 125 176 143"
+                                  fill="none" stroke="#35e9ff"
+                                  stroke-width="9" stroke-linecap="round"
+                                  filter="url(#robotGlow)"/>
+
+                            <path d="M224 143 Q237 125 250 143"
+                                  fill="none" stroke="#35e9ff"
+                                  stroke-width="9" stroke-linecap="round"
+                                  filter="url(#robotGlow)"/>
+
+                            <!-- Smile -->
+                            <path d="M176 168 Q200 187 224 168"
+                                  fill="none" stroke="#35e9ff"
+                                  stroke-width="5" stroke-linecap="round"/>
+
+                            <!-- Ear pieces -->
+                            <rect x="75" y="112" width="24" height="65"
+                                  rx="12" fill="#4caaff"/>
+                            <rect x="301" y="112" width="24" height="65"
+                                  rx="12" fill="#4caaff"/>
+
+                            <!-- Body -->
+                            <rect x="115" y="238" width="170" height="135"
+                                  rx="45" fill="url(#robotBody)"
+                                  stroke="#49bfff" stroke-width="5"/>
+
+                            <!-- Chest display -->
+                            <rect x="157" y="265" width="86" height="63"
+                                  rx="15" fill="#071b49"
+                                  stroke="#24dfff" stroke-width="4"/>
+
+                            <text x="200" y="306" text-anchor="middle"
+                                  fill="#37eaff" font-size="29"
+                                  font-weight="bold">AI</text>
+
+                            <!-- Arms -->
+                            <path d="M117 270 Q70 280 65 325"
+                                  fill="none" stroke="#a8d5ff"
+                                  stroke-width="27" stroke-linecap="round"/>
+
+                            <path d="M283 270 Q330 280 335 325"
+                                  fill="none" stroke="#a8d5ff"
+                                  stroke-width="27" stroke-linecap="round"/>
+
+                            <!-- Hands -->
+                            <circle cx="65" cy="330" r="19" fill="#d9efff"/>
+                            <circle cx="335" cy="330" r="19" fill="#d9efff"/>
+
+                            <!-- Lower body -->
+                            <rect x="145" y="355" width="45" height="55"
+                                  rx="15" fill="#8cbcff"/>
+                            <rect x="210" y="355" width="45" height="55"
+                                  rx="15" fill="#8cbcff"/>
+
+                        </svg>
+
+                    </div>
+
+                    <div class="robot-message">
+                        <i class="fas fa-magic"></i>
+                        Let's create something amazing!
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+<!-- GENERATOR SECTION -->
+<section class="generator-section" id="generator">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span>CREATE SOMETHING AMAZING</span>
+            <h2>AI Caption Generator</h2>
+            <p>Give your social media posts the perfect words.</p>
+        </div>
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+
+                <div class="generator-card">
+
+                    {% if error %}
+                    <div class="alert alert-danger">
+                        {{ error }}
+                    </div>
+                    {% endif %}
+
+
+                    <!-- CAPTION FORM -->
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <label class="form-label">
+                            What is your post about?
+                        </label>
+
+                        <textarea
+                            name="prompt"
+                            class="form-control mb-4"
+                            rows="4"
+                            placeholder="Example: My new laptop unboxing experience..."
+                            required></textarea>
+
+                        <label class="form-label">
+                            Select Social Media Platform
+                        </label>
+
+                        <select name="platform"
+                                class="form-select mb-4"
+                                required>
+
+                            <option value="Instagram">Instagram</option>
+                            <option value="Facebook">Facebook</option>
+                            <option value="LinkedIn">LinkedIn</option>
+
+                        </select>
+
+                        <label class="form-label">
+                            Select Caption Tone
+                        </label>
+
+                        <select name="tone"
+                                class="form-select mb-4"
+                                required>
+
+                            <option value="Creative">Creative</option>
+                            <option value="Professional">Professional</option>
+                            <option value="Funny">Funny</option>
+
+                        </select>
+
+                        <button type="submit"
+                                class="btn generate-btn w-100">
+
+                            <i class="fas fa-wand-magic-sparkles"></i>
+                            Generate Caption
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- GENERATED RESULT -->
+                    {% if generated_caption %}
+
+                    <div class="result-card mt-4">
+
+                        <h4>✨ Your Generated Caption</h4>
+
+                        <p id="captionText">
+                            {{ generated_caption }}
+                        </p>
+
+                        <hr>
+
+                        <h6>Hashtags</h6>
+
+                        <p id="hashtagText">
+                            {{ hashtags }}
+                        </p>
+
+                        <button type="button"
+                                onclick="copyCaption()"
+                                class="btn btn-dark btn-sm">
+
+                            <i class="fas fa-copy"></i>
+                            Copy Caption
+
+                        </button>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span>WHY SOCIALCAPTION AI?</span>
+            <h2>Powerful Features</h2>
+            <p>Your creative partner for social media.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-3">
+                <div class="feature-card">
+                    <i class="fas fa-robot"></i>
+                    <h4>AI Powered</h4>
+                    <p>Creative captions generated with AI.</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="feature-card">
+                    <i class="fas fa-bolt"></i>
+                    <h4>Super Fast</h4>
+                    <p>Get caption ideas in seconds.</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="feature-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Grow Your Reach</h4>
+                    <p>Create engaging social media content.</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="feature-card">
+                    <i class="fas fa-heart"></i>
+                    <h4>Free to Use</h4>
+                    <p>Start creating without a subscription.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="main-footer">
+
+    <div class="container text-center">
+
+        <h4>SocialCaption <span>AI</span></h4>
+
+        <p>Create • Share • Grow</p>
+
+        <p>© 2026 SocialCaption AI. All Rights Reserved.</p>
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// COPY CAPTION
+function copyCaption() {
+
+    const captionElement = document.getElementById("captionText");
+    const hashtagElement = document.getElementById("hashtagText");
+
+    if (!captionElement) {
+        return;
+    }
+
+    const caption = captionElement.innerText;
+    const hashtags = hashtagElement ? hashtagElement.innerText : "";
+
+    navigator.clipboard.writeText(caption + "\n\n" + hashtags)
+        .then(function () {
+            alert("Caption copied successfully!");
+        })
+        .catch(function () {
+            alert("Unable to copy caption.");
+        });
+
+}
+
+</script>
+
+</body>
+</html>
